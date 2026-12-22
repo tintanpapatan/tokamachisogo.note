@@ -1,4 +1,3 @@
-
 import urllib.request
 import xml.etree.ElementTree as ET
 import json
@@ -68,8 +67,6 @@ for entry in root.iter():
         "link": link,
         "image": image
     })
-
-items.sort(key=lambda x: x["date"], reverse=True)
 
 Path("data").mkdir(exist_ok=True)
 
