@@ -45,6 +45,20 @@ for entry in root.iter():
         or get_text(entry, "updated")
     )
 
+    if date:
+    try:
+        from email.utils import parsedate_to_datetime
+        from datetime import datetime
+
+        dt = parsedate_to_datetime(date)
+        date = dt.strftime("%Y年%m月%d日")
+    except (TypeError, ValueError):
+        try:
+            dt = datetime.fromisoformat(date.replace("Z", "+00:00"))
+            date = dt.strftime("%Y年%m月%d日")
+        except ValueError:
+            pass
+    
     description = (
         get_text(entry, "encoded")
         or get_text(entry, "description")
