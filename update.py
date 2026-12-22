@@ -72,7 +72,7 @@ Path("data").mkdir(exist_ok=True)
 
 with open("data/news.json", "w", encoding="utf-8") as f:
     json.dump(
-        {"items": items[:20]},
+        {"items": items[:5]},
         f,
         ensure_ascii=False,
         indent=2
